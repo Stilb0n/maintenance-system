@@ -7,6 +7,7 @@ import org.example.model.UpdateRequestStatusDto
 import org.example.repository.MaintenanceRequestRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
+import org.example.model.RequestStatus
 
 @Service
 class MaintenanceRequestService(
@@ -26,7 +27,7 @@ class MaintenanceRequestService(
         val newRequest = MaintenanceRequest(
             equipmentName = request.equipmentName,
             description = request.description,
-            status = "Новая"
+            status = RequestStatus.NEW
         )
 
         return requestRepository.save(newRequest)

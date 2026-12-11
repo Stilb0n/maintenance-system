@@ -1,9 +1,6 @@
 package org.example.model
 
-import jakarta.persistence.Entity
-import jakarta.persistence.GeneratedValue
-import jakarta.persistence.GenerationType
-import jakarta.persistence.Id
+import jakarta.persistence.*
 
 // дата класс запросов обслуживания.
 @Entity
@@ -17,5 +14,6 @@ data class MaintenanceRequest(
 
     val description: String,
 
-    val status: String
+    @Enumerated(EnumType.STRING)
+    val status: RequestStatus
 )
