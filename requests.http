@@ -37,3 +37,19 @@ GET http://localhost:8081/api/requests/2
 
 ### Удалить несуществующую заявку
 DELETE http://localhost:8081/api/requests/999
+### 14.12.2026
+### Создать заявку
+POST http://localhost:8081/api/requests
+Content-Type: application/json
+
+{
+  "equipmentName": "Кондиционер №9",
+  "description": "Не включается"
+}
+### Изменить статус заявки
+PATCH http://localhost:8081/api/requests/1/status
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
