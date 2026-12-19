@@ -33,4 +33,13 @@ class GlobalExceptionHandler {
                 )
             )
     }
+    // Обработка недопустимого перехода статуса
+    @ExceptionHandler(InvalidStatusTransitionException::class)
+    fun handleInvalidStatusTransition(
+        ex: InvalidStatusTransitionException
+    ): ResponseEntity<Map<String, String>> {
+        return ResponseEntity
+            .badRequest()
+            .body(mapOf("error" to (ex.message ?: "Недопустимый переход статуса")))
+    }
 }
