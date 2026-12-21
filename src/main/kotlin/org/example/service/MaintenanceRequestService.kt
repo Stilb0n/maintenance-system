@@ -58,7 +58,12 @@ class MaintenanceRequestService(
 
     fun createRequest(request: CreateRequestDto): MaintenanceRequest {
         val newRequest = MaintenanceRequest(
-            equipmentName = request.equipmentName,
+            clientId = request.clientId,
+            desiredDate = request.desiredDate,
+            deadline = request.deadline,
+            contactPhone = request.contactPhone,
+            communicationChannel = request.communicationChannel,
+            address = request.address,
             description = request.description,
             status = RequestStatus.NEW
         )
