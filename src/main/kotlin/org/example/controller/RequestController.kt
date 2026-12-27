@@ -1,9 +1,9 @@
-package org.example
+package org.example.controller
 
 import jakarta.validation.Valid
-import org.example.model.CreateRequestDto
+import org.example.dto.CreateRequestDto
+import org.example.dto.UpdateRequestStatusDto
 import org.example.model.MaintenanceRequest
-import org.example.model.UpdateRequestStatusDto
 import org.example.service.MaintenanceRequestService
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*

@@ -2,10 +2,10 @@ package org.example.service
 
 import org.example.exception.InvalidStatusTransitionException
 import org.example.exception.RequestNotFoundException
-import org.example.model.CreateRequestDto
+import org.example.dto.CreateRequestDto
 import org.example.model.MaintenanceRequest
 import org.example.model.RequestStatus
-import org.example.model.UpdateRequestStatusDto
+import org.example.dto.UpdateRequestStatusDto
 import org.example.repository.MaintenanceRequestRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
