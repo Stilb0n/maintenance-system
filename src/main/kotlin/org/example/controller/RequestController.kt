@@ -5,6 +5,7 @@ import org.example.dto.CreateRequestDto
 import org.example.dto.MaintenanceRequestResponseDto
 import org.example.dto.UpdateRequestStatusDto
 import org.example.service.MaintenanceRequestService
+import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
@@ -31,6 +32,7 @@ class RequestController(
         return requestService.updateRequestStatus(id, updRequest)
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     fun createRequest(
         @Valid @RequestBody request: CreateRequestDto

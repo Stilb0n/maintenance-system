@@ -11,8 +11,10 @@ data class MaintenanceRequest(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long = 0,
-
-    val clientId: Long? = null,
+// В БД хранится числовой внешний ключ client_id, но Hibernate маппит его в объект Client
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id")
+    val client: Client? = null,
 
     val createdAt: LocalDateTime = LocalDateTime.now(),
 

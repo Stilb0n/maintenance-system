@@ -7,13 +7,15 @@ import org.example.exception.InvalidStatusTransitionException
 import org.example.exception.RequestNotFoundException
 import org.example.model.MaintenanceRequest
 import org.example.model.RequestStatus
+import org.example.repository.ClientRepository
 import org.example.repository.MaintenanceRequestRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
 class MaintenanceRequestService(
-    private val requestRepository: MaintenanceRequestRepository
+    private val requestRepository: MaintenanceRequestRepository,
+    private val clientRepository: ClientRepository
 ) {
     private val allowedTransitions = mapOf(
         RequestStatus.NEW to setOf(
@@ -59,8 +61,12 @@ class MaintenanceRequestService(
     }
 
     fun createRequest(request: CreateRequestDto): MaintenanceRequestResponseDto {
+        val client = request.clientId?.let { clientId ->
+            clientRepository.findByIdOrNull(clientId)
+                ?: throw RequestNotFoundException("Клиент с ID $clientId не найден")
+        }
         val newRequest = MaintenanceRequest(
-            clientId = request.clientId,
+            client = client,
             desiredDate = request.desiredDate,
             deadline = request.deadline,
             contactPhone = request.contactPhone,
@@ -103,7 +109,7 @@ class MaintenanceRequestService(
     private fun MaintenanceRequest.toResponseDto() =
         MaintenanceRequestResponseDto(
             id = id,
-            clientId = clientId,
+            clientId = client?.id,
             createdAt = createdAt,
             desiredDate = desiredDate,
             deadline = deadline,
