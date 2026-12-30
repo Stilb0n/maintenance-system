@@ -1,11 +1,12 @@
 package org.example.service
 
+import org.example.dto.CreateRequestDto
+import org.example.dto.MaintenanceRequestResponseDto
+import org.example.dto.UpdateRequestStatusDto
 import org.example.exception.InvalidStatusTransitionException
 import org.example.exception.RequestNotFoundException
-import org.example.dto.CreateRequestDto
 import org.example.model.MaintenanceRequest
 import org.example.model.RequestStatus
-import org.example.dto.UpdateRequestStatusDto
 import org.example.repository.MaintenanceRequestRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
@@ -47,16 +48,17 @@ class MaintenanceRequestService(
         ),
         RequestStatus.CLOSED to emptySet()
     )
-    fun getAllRequests(): List<MaintenanceRequest> {
-        return requestRepository.findAll()
+    fun getAllRequests(): List<MaintenanceRequestResponseDto> {
+        return requestRepository.findAll().map { it.toResponseDto() }
     }
 
-    fun getRequestById(id: Long): MaintenanceRequest {
-        return requestRepository.findByIdOrNull(id)
+    fun getRequestById(id: Long): MaintenanceRequestResponseDto {
+        val request = requestRepository.findByIdOrNull(id)
             ?: throw RequestNotFoundException("Заявка с ID $id не найдена")
+        return request.toResponseDto()
     }
 
-    fun createRequest(request: CreateRequestDto): MaintenanceRequest {
+    fun createRequest(request: CreateRequestDto): MaintenanceRequestResponseDto {
         val newRequest = MaintenanceRequest(
             clientId = request.clientId,
             desiredDate = request.desiredDate,
@@ -68,14 +70,16 @@ class MaintenanceRequestService(
             status = RequestStatus.NEW
         )
 
-        return requestRepository.save(newRequest)
+        return requestRepository.save(newRequest).toResponseDto()
     }
 
     fun updateRequestStatus(
         id: Long,
         request: UpdateRequestStatusDto
-    ): MaintenanceRequest {
-        val existingRequest = getRequestById(id)
+    ): MaintenanceRequestResponseDto {
+        val existingRequest = requestRepository.findByIdOrNull(id)
+            ?: throw RequestNotFoundException("Заявка с ID $id не найдена")
+
         val currentStatus = existingRequest.status
         val newStatus = request.status
 
@@ -84,8 +88,9 @@ class MaintenanceRequestService(
                 "Нельзя изменить статус заявки с $currentStatus на $newStatus"
             )
         }
+
         val updatedRequest = existingRequest.copy(status = newStatus)
-        return requestRepository.save(updatedRequest)
+        return requestRepository.save(updatedRequest).toResponseDto()
     }
 
     fun deleteRequest(id: Long) {
@@ -95,4 +100,17 @@ class MaintenanceRequestService(
 
         requestRepository.deleteById(id)
     }
+    private fun MaintenanceRequest.toResponseDto() =
+        MaintenanceRequestResponseDto(
+            id = id,
+            clientId = clientId,
+            createdAt = createdAt,
+            desiredDate = desiredDate,
+            deadline = deadline,
+            contactPhone = contactPhone,
+            communicationChannel = communicationChannel,
+            address = address,
+            description = description,
+            status = status
+        )
 }

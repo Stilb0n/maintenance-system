@@ -2,8 +2,8 @@ package org.example.controller
 
 import jakarta.validation.Valid
 import org.example.dto.CreateRequestDto
+import org.example.dto.MaintenanceRequestResponseDto
 import org.example.dto.UpdateRequestStatusDto
-import org.example.model.MaintenanceRequest
 import org.example.service.MaintenanceRequestService
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
@@ -15,12 +15,11 @@ class RequestController(
 ) {
 
     @GetMapping
-    fun getAllRequests(): List<MaintenanceRequest> {
+    open fun getAllRequests(): List<MaintenanceRequestResponseDto> {
         return requestService.getAllRequests()
     }
-
     @GetMapping("/{id}")
-    fun getRequestById(@PathVariable id: Long): MaintenanceRequest {
+    fun getRequestById(@PathVariable id: Long): MaintenanceRequestResponseDto {
         return requestService.getRequestById(id)
     }
 
@@ -28,14 +27,14 @@ class RequestController(
     fun updateRequestStatus(
         @PathVariable id: Long,
         @Valid @RequestBody updRequest: UpdateRequestStatusDto
-    ): MaintenanceRequest {
+    ): MaintenanceRequestResponseDto {
         return requestService.updateRequestStatus(id, updRequest)
     }
 
     @PostMapping
     fun createRequest(
         @Valid @RequestBody request: CreateRequestDto
-    ): MaintenanceRequest {
+    ): MaintenanceRequestResponseDto {
         return requestService.createRequest(request)
     }
 
