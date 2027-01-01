@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
 class GlobalExceptionHandler {
 
     // Обработка отсутствующей заявки
-    @ExceptionHandler(RequestNotFoundException::class)
-    fun handleNotFound(ex: RequestNotFoundException): ResponseEntity<Map<String, String>> {
+    @ExceptionHandler(ResourceNotFoundException::class)
+    fun handleNotFound(ex: ResourceNotFoundException): ResponseEntity<Map<String, String>> {
         return ResponseEntity
             .status(HttpStatus.NOT_FOUND)
             .body(mapOf("error" to (ex.message ?: "Заявка не найдена")))

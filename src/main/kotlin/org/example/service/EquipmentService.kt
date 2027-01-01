@@ -2,7 +2,7 @@ package org.example.service
 
 import org.example.dto.CreateEquipmentDto
 import org.example.dto.EquipmentResponseDto
-import org.example.exception.RequestNotFoundException
+import org.example.exception.ResourceNotFoundException
 import org.example.model.Equipment
 import org.example.repository.ClientRepository
 import org.example.repository.EquipmentRepository
@@ -18,7 +18,7 @@ class EquipmentService(
 
     fun createEquipment(request: CreateEquipmentDto): EquipmentResponseDto {
         val client = clientRepository.findByIdOrNull(request.clientId) // обязан проверять наличие null ещё до запуска программы. если нет то не скомпилируется
-            ?: throw RequestNotFoundException(
+            ?: throw ResourceNotFoundException(
                "Клиент с ID ${request.clientId} не найден"
             )
 
@@ -41,7 +41,7 @@ class EquipmentService(
 
     fun getEquipmentById(id: Long): EquipmentResponseDto {
         val equipment = equipmentRepository.findByIdOrNull(id)
-            ?: throw RequestNotFoundException(
+            ?: throw ResourceNotFoundException(
                 "Оборудование с ID $id не найдено"
             )
 
@@ -50,7 +50,7 @@ class EquipmentService(
 
     fun deleteEquipment(id: Long) {
         if (!equipmentRepository.existsById(id)) {
-            throw RequestNotFoundException(
+            throw ResourceNotFoundException(
                 "Оборудование с ID $id не найдено"
             )
         }

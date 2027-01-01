@@ -2,7 +2,7 @@ package org.example.service
 
 import org.example.dto.ClientResponseDto
 import org.example.dto.CreateClientDto
-import org.example.exception.RequestNotFoundException
+import org.example.exception.ResourceNotFoundException
 import org.example.model.Client
 import org.example.repository.ClientRepository
 import org.springframework.data.repository.findByIdOrNull
@@ -53,7 +53,7 @@ class ClientService(
     }
     fun getClientById(id: Long): ClientResponseDto {
         val client = clientRepository.findByIdOrNull(id)
-            ?: throw RequestNotFoundException("Клиент с ID $id не найден")
+            ?: throw ResourceNotFoundException("Клиент с ID $id не найден")
 
         return ClientResponseDto(
             id = client.id,
@@ -68,7 +68,7 @@ class ClientService(
     }
     fun deleteClient(id: Long) {
         if (!clientRepository.existsById(id)) {
-            throw RequestNotFoundException("Клиент с ID $id не найден")
+            throw ResourceNotFoundException("Клиент с ID $id не найден")
         }
 
         clientRepository.deleteById(id)

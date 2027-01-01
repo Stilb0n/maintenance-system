@@ -4,7 +4,7 @@ import org.example.dto.CreateRequestDto
 import org.example.dto.MaintenanceRequestResponseDto
 import org.example.dto.UpdateRequestStatusDto
 import org.example.exception.InvalidStatusTransitionException
-import org.example.exception.RequestNotFoundException
+import org.example.exception.ResourceNotFoundException
 import org.example.model.MaintenanceRequest
 import org.example.model.RequestStatus
 import org.example.repository.ClientRepository
@@ -56,14 +56,14 @@ class MaintenanceRequestService(
 
     fun getRequestById(id: Long): MaintenanceRequestResponseDto {
         val request = requestRepository.findByIdOrNull(id)
-            ?: throw RequestNotFoundException("Заявка с ID $id не найдена")
+            ?: throw ResourceNotFoundException("Заявка с ID $id не найдена")
         return request.toResponseDto()
     }
 
     fun createRequest(request: CreateRequestDto): MaintenanceRequestResponseDto {
         val client = request.clientId?.let { clientId ->
             clientRepository.findByIdOrNull(clientId)
-                ?: throw RequestNotFoundException("Клиент с ID $clientId не найден")
+                ?: throw ResourceNotFoundException("Клиент с ID $clientId не найден")
         }
         val newRequest = MaintenanceRequest(
             client = client,
@@ -84,7 +84,7 @@ class MaintenanceRequestService(
         request: UpdateRequestStatusDto
     ): MaintenanceRequestResponseDto {
         val existingRequest = requestRepository.findByIdOrNull(id)
-            ?: throw RequestNotFoundException("Заявка с ID $id не найдена")
+            ?: throw ResourceNotFoundException("Заявка с ID $id не найдена")
 
         val currentStatus = existingRequest.status
         val newStatus = request.status
@@ -101,7 +101,7 @@ class MaintenanceRequestService(
 
     fun deleteRequest(id: Long) {
         if (!requestRepository.existsById(id)) {
-            throw RequestNotFoundException("Заявка с ID $id не найдена")
+            throw ResourceNotFoundException("Заявка с ID $id не найдена")
         }
 
         requestRepository.deleteById(id)
